@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>集客もクロージングもゲームが動かす——積立契約を自動化する保険代理店スキーム</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    @media print {
+      @page { size: A4; margin: 12mm 14mm; }
+      #urgent-banner { position: relative !important; top: auto !important; }
+      .sticky-cta { display: none !important; }
+      body { font-size: 13px; }
+      .section { padding: 40px 0; }
+      .hero-headline { font-size: 28px !important; }
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1a3c6e;
+      --navy-dark: #0f2547;
+      --navy-light: #2a5499;
+      --gold: #c8a96e;
+      --gold-light: #e6ca99;
+      --gold-dark: #9e7f48;
+      --orange: #e85d1b;
+      --orange-hover: #c94d15;
+      --bg: #f8f9fb;
+      --bg-white: #ffffff;
+      --bg-navy: #0f1f3d;
+      --text-primary: #1a1a2e;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(26,60,110,0.08);
+      --shadow-md: 0 4px 20px rgba(26,60,110,0.12);
+      --shadow-lg: 0 8px 40px rgba(26,60,110,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===================== UTILITY ===================== */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .container--wide { max-width: 1060px; }
+
+    .section {
+      padding: 80px 0;
+    }
+    .section--dark {
+      background: var(--navy);
+      color: #fff;
+    }
+    .section--navy-gradient {
+      background: linear-gradient(160deg, #0f2547 0%, #1a3c6e 60%, #1e4a85 100%);
+      color: #fff;
+    }
+    .section--light-gold {
+      background: #fdfaf5;
+    }
+    .section--white {
+      background: #fff;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .section-title--white { color: #fff; }
+    .section-lead {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 640px;
+      line-height: 1.8;
+    }
+    .section-lead--white { color: rgba(255,255,255,0.8); }
+
+    /* ===================== CTA BUTTON ===================== */
+    .btn-cta {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 18px 48px;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(232,93,27,0.35);
+      cursor: pointer;
+      border: none;
+      text-align: center;
+    }
+    .btn-cta:hover {
+      background: var(--orange-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232,93,27,0.42);
+    }
+    .btn-cta:active { transform: translateY(0); }
+    .btn-cta--large { font-size: 19px; padding: 22px 64px; }
+    .btn-cta--full { width: 100%; display: block; }
+    .btn-sub {
+      display: inline-block;
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-top: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    /* ===================== URGENT BANNER ===================== */
+    #urgent-banner {
+      background: var(--orange);
+      color: #fff;
+      text-align: center;
+      padding: 12px 24px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    #urgent-banner .banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .banner-badge {
+      background: rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 3px;
+      padding: 3px 10px;
+      font-size: 12px;
+    }
+
+    /* ===================== HERO ===================== */
+    #hero {
+      background: linear-gradient(160deg, #061428 0%, #0f2547 45%, #1a3c6e 100%);
+      color: #fff;
+      padding: 80px 0 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -180px;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(200,169,110,0.12);
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      border: 1px solid rgba(200,169,110,0.08);
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .hero-badge {
+      background: rgba(200,169,110,0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 3px;
+      letter-spacing: 0.08em;
+    }
+    .hero-badge--hot {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+    .hero-date-info {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-headline {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(26px, 5vw, 48px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+    .hero-headline .accent { color: var(--gold); }
+    .hero-headline .break { display: block; }
+
+    .hero-sub {
+      font-size: clamp(14px, 2vw, 17px);
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 36px;
+      max-width: 580px;
+      line-height: 1.8;
+    }
+
+    .hero-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+    .hero-info-item {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(200,169,110,0.25);
+      border-radius: 6px;
+      padding: 14px 18px;
+    }
+    .hero-info-label {
+      font-size: 10px;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .hero-info-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .hero-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .hero-note {
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+    }
+    .hero-seats {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232,93,27,0.15);
+      border: 1px solid rgba(232,93,27,0.4);
+      border-radius: 4px;
+      padding: 8px 16px;
+      margin-top: 4px;
+    }
+    .hero-seats-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+    .hero-seats-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+      font-weight: 700;
+    }
+
+    /* ===================== PROBLEM ===================== */
+    #pain {
+      background: var(--bg-white);
+    }
+    .pain-intro {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .pain-intro .section-title { margin-bottom: 12px; }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .pain-card {
+      background: #fff;
+      border: 1.5px solid #e8ecf4;
+      border-top: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s;
+    }
+    .pain-card:hover { box-shadow: var(--shadow-md); }
+    .pain-number {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: #dde3ed;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .pain-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .pain-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+    .pain-quote {
+      background: #f5f7fc;
+      border-left: 3px solid var(--navy-light);
+      border-radius: 0 4px 4px 0;
+      padding: 10px 14px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .pain-bridge {
+      margin-top: 56px;
+      background: var(--navy);
+      border-radius: 10px;
+      padding: 36px 40px;
+      text-align: center;
+    }
+    .pain-bridge-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.6;
+    }
+    .pain-bridge-text .hl { color: var(--gold); }
+
+    /* ===================== SOLUTION ===================== */
+    #solution {
+      background: linear-gradient(175deg, #0b1e3d 0%, #1a3c6e 100%);
+      color: #fff;
+    }
+    .solution-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .flow-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 700px;
+      margin: 0 auto 56px;
+    }
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      position: relative;
+      padding-bottom: 0;
+    }
+    .flow-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 24px;
+      top: 52px;
+      width: 2px;
+      height: calc(100% - 20px);
+      background: rgba(200,169,110,0.3);
+    }
+    .flow-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(200,169,110,0.15);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .flow-body {
+      padding: 12px 0 40px;
+    }
+    .flow-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .flow-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+    .flow-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.75;
+    }
+
+    .solution-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .pillar-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(200,169,110,0.2);
+      border-radius: 8px;
+      padding: 28px 24px;
+    }
+    .pillar-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .pillar-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .pillar-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+    }
+
+    /* ===================== REVENUE ===================== */
+    #revenue {
+      background: var(--bg);
+    }
+    .revenue-intro { text-align: center; margin-bottom: 48px; }
+
+    .revenue-table-wrap {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+    .revenue-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    .revenue-table thead {
+      background: var(--navy);
+      color: #fff;
+    }
+    .revenue-table thead th {
+      padding: 16px 24px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .revenue-table thead th:last-child { text-align: right; }
+    .revenue-table tbody tr {
+      border-bottom: 1px solid #edf0f7;
+      transition: background 0.15s;
+    }
+    .revenue-table tbody tr:hover { background: #f8f9fb; }
+    .revenue-table tbody tr:last-child { border-bottom: none; }
+    .revenue-table td {
+      padding: 16px 24px;
+    }
+    .revenue-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .revenue-source {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .revenue-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .revenue-total-row {
+      background: linear-gradient(90deg, #1a3c6e 0%, #2a5499 100%) !important;
+    }
+    .revenue-total-row td {
+      color: #fff !important;
+      font-weight: 700 !important;
+      font-size: 17px;
+    }
+    .revenue-total-row td:last-child {
+      color: var(--gold) !important;
+      font-size: 22px;
+    }
+
+    .revenue-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .rev-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .rev-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .rev-card-value {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .rev-card-value--gold { color: var(--gold-dark); }
+    .rev-card-unit {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ===================== PROGRAM ===================== */
+    #program {
+      background: #fff;
+    }
+    .program-intro { text-align: center; margin-bottom: 48px; }
+
+    .timeline {
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 36px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--navy) 0%, var(--gold) 100%);
+    }
+    .timeline-item {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 36px;
+      position: relative;
+    }
+    .timeline-time {
+      width: 72px;
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .timeline-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--navy);
+      margin: 0 auto 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .timeline-dot--gold { border-color: var(--gold); }
+    .timeline-hm {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .timeline-body {
+      flex: 1;
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 16px 20px;
+      border-left: 3px solid var(--navy);
+      margin-top: -2px;
+    }
+    .timeline-body--gold { border-left-color: var(--gold); }
+    .timeline-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .timeline-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .timeline-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ===================== BONUS ===================== */
+    #bonus {
+      background: linear-gradient(135deg, #fdf8f0 0%, #faf4e4 100%);
+      border-top: 3px solid var(--gold);
+    }
+    .bonus-intro { text-align: center; margin-bottom: 48px; }
+
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .bonus-item {
+      background: #fff;
+      border: 1px solid #e8dfc8;
+      border-radius: 8px;
+      padding: 28px 24px;
+      position: relative;
+    }
+    .bonus-num {
+      position: absolute;
+      top: -14px;
+      left: 24px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.1em;
+    }
+    .bonus-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 4px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .bonus-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+    .bonus-price {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange);
+      background: rgba(232,93,27,0.08);
+      border-radius: 4px;
+      padding: 4px 10px;
+    }
+
+    /* ===================== FORM ===================== */
+    #form {
+      background: linear-gradient(175deg, #0b1e3d 0%, #1a3c6e 100%);
+      color: #fff;
+    }
+    .form-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .form-intro { text-align: center; margin-bottom: 40px; }
+    .form-count {
+      display: inline-block;
+      background: rgba(232,93,27,0.2);
+      border: 1px solid var(--orange);
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      letter-spacing: 0.08em;
+    }
+
+    .form-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(200,169,110,0.25);
+      border-radius: 10px;
+      padding: 36px 40px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    .form-label .req {
+      color: var(--orange);
+      margin-left: 4px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 5px;
+      color: #fff;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 15px;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.35); }
+    .form-input:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.12);
+    }
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,0.5)' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      cursor: pointer;
+    }
+    .form-select option { background: #1a3c6e; color: #fff; }
+    .form-textarea { resize: vertical; min-height: 90px; }
+
+    .form-privacy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+    .form-privacy a { color: rgba(200,169,110,0.8); }
+
+    .form-benefits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 32px;
+    }
+    .form-benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.5;
+    }
+    .form-benefit-icon {
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 15px;
+    }
+
+    /* ===================== FAQ ===================== */
+    #faq {
+      background: var(--bg-white);
+    }
+    .faq-intro { text-align: center; margin-bottom: 48px; }
+
+    .faq-list {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .faq-q:hover { background: #f8f9fb; }
+    .faq-q-text { flex: 1; line-height: 1.5; }
+    .faq-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 300;
+      transition: transform 0.2s;
+      margin-top: 1px;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); border-color: var(--gold); }
+    .faq-a {
+      display: none;
+      padding: 0 24px 20px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      border-top: 1px solid var(--border);
+      background: #fcfcfe;
+    }
+    .faq-a-inner { padding-top: 16px; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ===================== ABOUT HOST ===================== */
+    #host {
+      background: var(--bg);
+    }
+    .host-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      padding: 40px;
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .host-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-family: 'Noto Serif JP', serif;
+      font-size: 28px;
+      font-weight: 700;
+      flex-shrink: 0;
+      border: 3px solid var(--gold);
+    }
+    .host-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .host-title {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .host-bio {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    /* ===================== CTA SECTION ===================== */
+    #final-cta {
+      background: var(--orange);
+      padding: 72px 0;
+      text-align: center;
+      color: #fff;
+    }
+    .final-cta-headline {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+    .final-cta-sub {
+      font-size: 16px;
+      opacity: 0.85;
+      margin-bottom: 32px;
+    }
+    .btn-cta--white {
+      background: #fff;
+      color: var(--orange);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .btn-cta--white:hover {
+      background: #f8f8f8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: #060f1e;
+      color: rgba(255,255,255,0.55);
+      padding: 48px 0 32px;
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .footer-tagline {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 16px;
+    }
+    .footer-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .footer-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+      line-height: 1.6;
+    }
+    .footer-row-label {
+      color: rgba(255,255,255,0.35);
+      flex-shrink: 0;
+      width: 100px;
+    }
+    .footer-row-value { color: rgba(255,255,255,0.65); }
+    .footer-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 24px;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,0.75); }
+
+    /* ===================== SCROLL ANCHOR NAV ===================== */
+    .sticky-form-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+    }
+    .sticky-form-btn .btn-cta {
+      font-size: 14px;
+      padding: 14px 24px;
+      border-radius: 40px;
+      box-shadow: 0 6px 24px rgba(232,93,27,0.45);
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 640px) {
+      .section { padding: 56px 0; }
+
+      #hero { padding: 56px 0 52px; }
+      .hero-headline { font-size: 26px; }
+
+      .host-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 28px 24px;
+      }
+
+      .footer-inner { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+
+      .form-card { padding: 24px 20px; }
+
+      .form-benefits { grid-template-columns: 1fr; }
+
+      .pain-bridge { padding: 24px 20px; }
+
+      .revenue-table { font-size: 13px; }
+      .revenue-table td, .revenue-table th { padding: 12px 14px; }
+    }
+
+    @media (max-width: 480px) {
+      .btn-cta--large { font-size: 16px; padding: 18px 32px; }
+      .hero-info-grid { grid-template-columns: 1fr 1fr; }
+      .sticky-form-btn { right: 12px; bottom: 12px; }
+      .sticky-form-btn .btn-cta { font-size: 13px; padding: 12px 18px; }
+    }
+
+    /* ===================== PRINT / NO-JS ===================== */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-seats-dot { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* ===================== MISC ===================== */
+    .gold-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 16px auto 0;
+    }
+    .check-list {
+      list-style: none;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .check-list li::before {
+      content: '✓';
+      color: var(--gold-dark);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 3px;
+      letter-spacing: 0.06em;
+    }
+    .tag--navy { background: var(--navy); color: #fff; }
+    .tag--gold { background: var(--gold); color: #fff; }
+    .tag--orange { background: var(--orange); color: #fff; }
+  </style>
+</head>
+<body>
+
+<!-- ==================== STICKY BUTTON ==================== -->
+<div class="sticky-form-btn">
+  <a href="#form" class="btn-cta">無料で申し込む ▶</a>
+</div>
+
+<!-- ==================== URGENT BANNER ==================== -->
+<div id="urgent-banner" role="banner" aria-label="緊急告知">
+  <div class="banner-inner">
+    <span class="banner-badge">残席わずか</span>
+    <span>第1期モニター代理店 10社限定 ｜ 2026年6月25日（木）20:00〜 Zoom無料開催</span>
+    <span class="banner-badge">無料参加</span>
+  </div>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section id="hero" aria-labelledby="hero-headline">
+  <div class="container">
+
+    <div class="hero-meta">
+      <span class="hero-badge hero-badge--hot">第1期モニター 10社限定</span>
+      <span class="hero-badge">Zoomオンライン・無料</span>
+      <span class="hero-date-info">2026年6月25日（木）20:00〜21:00</span>
+    </div>
+
+    <h1 class="hero-headline" id="hero-headline">
+      <span class="break">集客もクロージングも</span>
+      <span class="accent">ゲームが動かす</span><span class="break">——</span>
+      <span class="break" style="font-size: 0.78em; font-weight: 700; opacity: 0.9;">積立契約を自動化する</span>
+      <span class="break" style="font-size: 0.78em; font-weight: 700; opacity: 0.9;">保険代理店スキーム</span>
+    </h1>
+
+    <p class="hero-sub">
+      紹介が枯れた。コールドは通らない。説明しても「また今度」で終わる——<br>
+      その悩みを、<strong>リアルカードゲーム1枚</strong>で完全に解決します。
+    </p>
+
+    <div class="hero-info-grid">
+      <div class="hero-info-item">
+        <div class="hero-info-label">開催日時</div>
+        <div class="hero-info-value">6月25日（木）<br>20:00〜21:00</div>
+      </div>
+      <div class="hero-info-item">
+        <div class="hero-info-label">形式</div>
+        <div class="hero-info-value">Zoomオンライン<br>60分・無料</div>
+      </div>
+      <div class="hero-info-item">
+        <div class="hero-info-label">主催</div>
+        <div class="hero-info-value">山本 光広<br><span style="font-size:11px;opacity:.8;">事業責任者</span></div>
+      </div>
+      <div class="hero-info-item">
+        <div class="hero-info-label">定員</div>
+        <div class="hero-info-value">10社限定<br><span style="font-size:12px; opacity:0.7; font-weight:400;">先着順</span></div>
+      </div>
+    </div>
+
+    <div class="hero-cta-wrap">
+      <a href="#form" class="btn-cta btn-cta--large">無料説明会に申し込む</a>
+      <span class="hero-note">※ 登録後にZoom URLをお送りします</span>
+      <div class="hero-seats">
+        <span class="hero-seats-dot"></span>
+        <span class="hero-seats-text">現在 募集中 ｜ 残り僅か</span>
+      </div>
+      <div style="margin-top:16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span style="background:rgba(200,169,110,0.12); border:1px solid rgba(200,169,110,0.4); color:var(--gold); font-size:11px; font-weight:700; padding:5px 12px; border-radius:3px; letter-spacing:0.06em;">✓ 保険業法適合</span>
+        <span style="font-size:12px; color:rgba(255,255,255,0.55); line-height:1.5;">ゲームは金融教育コンテンツ。保険勧誘は別途対面面談で実施。<br>各保険会社コンプライアンス確認サポートあり。</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== PAIN ==================== -->
+<section id="pain" class="section" aria-labelledby="pain-title">
+  <div class="container">
+
+    <div class="pain-intro">
+      <span class="section-eyebrow">現場の現実</span>
+      <h2 class="section-title" id="pain-title">
+        保険募集人が<br>毎月直面している<br>3つの壁
+      </h2>
+      <p class="section-lead" style="margin: 0 auto;">
+        積立保険は高単価・高LTVの最良商品。<br>
+        なのに、なぜ売れないのか。
+      </p>
+      <div class="gold-divider"></div>
+    </div>
+
+    <div class="pain-grid">
+
+      <div class="pain-card">
+        <div class="pain-number">01</div>
+        <h3 class="pain-title">新規集客ができない</h3>
+        <p class="pain-desc">
+          紹介リストは枯れ、コールドは繋がらず、SNSは即効性ゼロ。
+          毎月ゼロから名刺を拾いに行かなければならない。
+        </p>
+        <div class="pain-quote">
+          「紹介してもらえる知人がもう残っていない」
+        </div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-number">02</div>
+        <h3 class="pain-title">契約が取れない</h3>
+        <p class="pain-desc">
+          見込み客に会えても「また今度」で終了。長い説明が警戒心を生み、
+          クロージングで逃げられる。
+        </p>
+        <div class="pain-quote">
+          「話は聞くけど、決断はできない」と言われ続ける
+        </div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-number">03</div>
+        <h3 class="pain-title">LTVが上がらない</h3>
+        <p class="pain-desc">
+          契約後に顧客と接触する理由がない。フォローアップが薄くなり、
+          解約・乗り換えが止まらない。
+        </p>
+        <div class="pain-quote">
+          「契約してからほぼ連絡を取っていない」
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pain-bridge">
+      <p class="pain-bridge-text">
+        この3つの壁は、<span class="hl">ひとつの仕組み</span>で同時に崩れます。<br>
+        売り込まずに売れる——「ちゃぶ台ライフ代理店スキーム」の話を聞いてください。
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== SOLUTION ==================== -->
+<section id="solution" class="section" aria-labelledby="solution-title">
+  <div class="container">
+
+    <div class="solution-header">
+      <span class="section-eyebrow">ソリューション</span>
+      <h2 class="section-title section-title--white" id="solution-title">
+        ちゃぶ台ライフ代理店スキーム——<br>
+        ゲームが集客し、ゲームが成約させる
+      </h2>
+      <p class="section-lead section-lead--white" style="margin: 0 auto; text-align:center;">
+        本部（叡智）が集客し、代理店（あなた）がファシリするだけ。<br>
+        「売り込み」という概念ごと消えます。
+      </p>
+    </div>
+
+    <div class="flow-wrap">
+      <div class="flow-step">
+        <div class="flow-icon">🎯</div>
+        <div class="flow-body">
+          <div class="flow-label">Step 01 ｜ 集客</div>
+          <div class="flow-title">本部がちゃぶ台アプリで見込み客を集める</div>
+          <div class="flow-desc">株式会社叡智がアプリ経由で参加者を募集・送客。代理店の集客コストはゼロ。お客様が自ら「ゲームを体験したい」と集まってきます。</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-icon">🃏</div>
+        <div class="flow-body">
+          <div class="flow-label">Step 02 ｜ 体験</div>
+          <div class="flow-title">リアルカードゲームを代理店がファシリテーション</div>
+          <div class="flow-desc">「ちゃぶ台ライフ」はお金・保険・資産形成を体験型で学べるカードゲーム。説明不要、プレゼン不要。60〜90分のゲームが全てを代行します。</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-icon">🤝</div>
+        <div class="flow-body">
+          <div class="flow-label">Step 03 ｜ 成約</div>
+          <div class="flow-title">ゲーム後、自然に「始めたい」状態に</div>
+          <div class="flow-desc">体験後のお客様は自ら「積立保険を始めたい」という結論に辿り着きます。売り込みゼロ・ウザがられゼロ。成約率の劇的な改善が見込めます。</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-icon">💰</div>
+        <div class="flow-body">
+          <div class="flow-label">Step 04 ｜ 継続収益</div>
+          <div class="flow-title">金融教育×伴走でLTVを最大化</div>
+          <div class="flow-desc">契約後も金融教育プログラム・伴走プログラムで毎月継続収益。顧客との接点が自然に生まれ、解約率が下がり、紹介が生まれる好循環が回ります。</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-icon">📈</div>
+        <div class="flow-body">
+          <div class="flow-label">Step 05 ｜ スケール</div>
+          <div class="flow-title">ファシリ育成権で自動スケール</div>
+          <div class="flow-desc">ファシリテーターを育成する権利で、代理店の集客規模が自動的に拡大。自分の時間を使わずに月次収益が積み上がる仕組みが完成します。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="solution-pillars">
+      <div class="pillar-card">
+        <span class="pillar-icon">🚀</span>
+        <div class="pillar-title">集客コスト0円</div>
+        <div class="pillar-desc">本部が送客するため、広告費も紹介依存も不要。毎月安定した見込み客が確保できます。</div>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-icon">🎮</span>
+        <div class="pillar-title">売り込みゼロ成約</div>
+        <div class="pillar-desc">ゲームが教育・興味喚起・クロージングを全て担う。あなたは楽しくファシリするだけ。</div>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-icon">♻️</span>
+        <div class="pillar-title">毎月安定収益</div>
+        <div class="pillar-desc">積立手数料＋月謝＋伴走費＋育成収入で、複数の安定した月次収益源が確立されます。</div>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-icon">📚</span>
+        <div class="pillar-title">法令準拠・安心設計</div>
+        <div class="pillar-desc">金融教育プログラムは保険募集人として適切に関与できる形で設計されています。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== COST TRANSPARENCY ==================== -->
+<section class="section section--white" aria-labelledby="cost-title">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:40px;">
+      <span class="section-eyebrow">代理店コスト（透明開示）</span>
+      <h2 class="section-title" id="cost-title">加盟にかかる費用</h2>
+      <p class="section-lead" style="margin:0 auto; text-align:center;">
+        隠れコストなし。すべて事前に開示します。
+      </p>
+      <div class="gold-divider"></div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; max-width:680px; margin:0 auto 32px;">
+      <div style="background:#f8f9fb; border:1.5px solid #e2e8f0; border-top:4px solid var(--navy); border-radius:8px; padding:28px 24px; text-align:center;">
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.1em; color:var(--text-muted); text-transform:uppercase; margin-bottom:10px;">加盟金（一時払い）</div>
+        <div style="font-family:'Noto Serif JP',serif; font-size:36px; font-weight:900; color:var(--navy); margin-bottom:4px;">30<span style="font-size:20px;">万円</span></div>
+        <div style="font-size:13px; color:var(--text-secondary); line-height:1.7;">12回分割払い可<br>（月々 約2.5万円）</div>
+      </div>
+      <div style="background:#f8f9fb; border:1.5px solid #e2e8f0; border-top:4px solid var(--gold-dark); border-radius:8px; padding:28px 24px; text-align:center;">
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.1em; color:var(--text-muted); text-transform:uppercase; margin-bottom:10px;">月次ロイヤリティ</div>
+        <div style="font-family:'Noto Serif JP',serif; font-size:36px; font-weight:900; color:var(--navy); margin-bottom:4px;">3<span style="font-size:20px;">万円/月</span></div>
+        <div style="font-size:13px; color:var(--text-secondary); line-height:1.7;">売上ゼロ月は無料<br>（最低保証なし・成果連動）</div>
+      </div>
+    </div>
+    <div style="background:var(--navy); border-radius:10px; padding:24px 32px; max-width:680px; margin:0 auto; display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+      <div style="font-size:28px;">💡</div>
+      <div>
+        <div style="font-size:15px; font-weight:700; color:#fff; margin-bottom:4px;">ROI試算：月3万のロイヤリティで積立手数料30万を目指す</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.7;">SNS広告費（月2〜3万）と同等のコストで、本部から温かいリードが届く仕組みに変わります。<br>初月成約1件（手数料目安10〜30万）でロイヤリティ回収が見込めます。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== REVENUE ==================== -->
+<section id="revenue" class="section" aria-labelledby="revenue-title">
+  <div class="container">
+
+    <div class="revenue-intro">
+      <span class="section-eyebrow">収益モデル</span>
+      <h2 class="section-title" id="revenue-title">
+        代理店1社の<br>月次収益シミュレーション
+      </h2>
+      <p class="section-lead" style="margin: 0 auto; text-align: center;">
+        4つの収益源が重なる構造。どこか1つが止まっても<br>
+        他が安定を支えます。（以下はあくまで目安）
+      </p>
+      <div class="gold-divider"></div>
+    </div>
+
+    <div class="revenue-table-wrap">
+      <table class="revenue-table" role="table" aria-label="月次収益シミュレーション">
+        <thead>
+          <tr>
+            <th>収益源</th>
+            <th>内容</th>
+            <th>月次目安</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="revenue-source">積立保険 成約手数料</div>
+              <div class="revenue-note">月5〜10件の成約想定</div>
+            </td>
+            <td>積立保険の初年度手数料</td>
+            <td>300,000円</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="revenue-source">金融教育プログラム月謝</div>
+              <div class="revenue-note">参加者の継続課金</div>
+            </td>
+            <td>月謝型 継続収益</td>
+            <td>100,000円</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="revenue-source">伴走プログラム月額</div>
+              <div class="revenue-note">資産形成サポート</div>
+            </td>
+            <td>継続コーチング収益</td>
+            <td>80,000円</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="revenue-source">ファシリ育成収入</div>
+              <div class="revenue-note">ファシリ認定権の対価</div>
+            </td>
+            <td>スケール収益</td>
+            <td>50,000円</td>
+          </tr>
+          <tr class="revenue-total-row">
+            <td colspan="2"><strong>月次合計（目安）</strong></td>
+            <td><strong>530,000円</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="revenue-cards">
+      <div class="rev-card">
+        <div class="rev-card-label">月次合計目安</div>
+        <div class="rev-card-value">53<span style="font-size:18px">万円</span></div>
+        <div class="rev-card-unit">/ 月</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-card-label">年間換算</div>
+        <div class="rev-card-value rev-card-value--gold">636<span style="font-size:18px">万円</span></div>
+        <div class="rev-card-unit">/ 年（目安）</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-card-label">収益源の数</div>
+        <div class="rev-card-value">4</div>
+        <div class="rev-card-unit">本柱構造</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-card-label">集客コスト</div>
+        <div class="rev-card-value">¥0</div>
+        <div class="rev-card-unit">本部が負担</div>
+      </div>
+    </div>
+
+    <p style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:20px;">
+      ※上記はあくまで目安の試算です。実績・成果を保証するものではありません。<br>
+      個別エリアのシミュレーションは、申込特典「収益シミュレーションシート」をご活用ください。
+    </p>
+
+  </div>
+</section>
+
+<!-- ==================== PROGRAM ==================== -->
+<section id="program" class="section section--white" aria-labelledby="program-title">
+  <div class="container">
+
+    <div class="program-intro">
+      <span class="section-eyebrow">説明会プログラム</span>
+      <h2 class="section-title" id="program-title">当日の流れ（60分）</h2>
+      <p class="section-lead" style="margin: 0 auto; text-align: center;">
+        2026年6月25日（木）20:00〜21:00 Zoom
+      </p>
+      <div class="gold-divider"></div>
+    </div>
+
+    <nav class="timeline" aria-label="説明会プログラム タイムライン">
+      <div class="timeline-item">
+        <div class="timeline-time">
+          <div class="timeline-dot"></div>
+          <div class="timeline-hm">20:00</div>
+        </div>
+        <div class="timeline-body">
+          <div class="timeline-tag">Opening</div>
+          <div class="timeline-title">オープニング・自己紹介</div>
+          <div class="timeline-desc">株式会社叡智・子供の金融教育事業部責任者 山本光広の紹介。今日の3つのゴール共有。</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">
+          <div class="timeline-dot"></div>
+          <div class="timeline-hm">20:05</div>
+        </div>
+        <div class="timeline-body">
+          <div class="timeline-tag">Part 1</div>
+          <div class="timeline-title">保険募集人が抱える3大痛みの正体</div>
+          <div class="timeline-desc">「なぜ売れないのか」を構造から解説。紹介枯渇・クロージング失敗・LTV低下の根本原因。</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">
+          <div class="timeline-dot"></div>
+          <div class="timeline-hm">20:20</div>
+        </div>
+        <div class="timeline-body">
+          <div class="timeline-tag">Part 2</div>
+          <div class="timeline-title">ちゃぶ台ライフとは何か——ゲーム体験デモ</div>
+          <div class="timeline-desc">「ちゃぶ台ライフ」の世界観・ゲームプレイをデモで紹介。なぜゲームが成約を生むかのメカニズムを解説。</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">
+          <div class="timeline-dot"></div>
+          <div class="timeline-hm">20:35</div>
+        </div>
+        <div class="timeline-body">
+          <div class="timeline-tag">Part 3</div>
+          <div class="timeline-title">代理店スキームの全体像と収益モデル</div>
+          <div class="timeline-desc">送客フロー・ファシリテーション・4本柱収益の具体的な数字を公開。第1期モニター代理店の特典と条件説明。</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">
+          <div class="timeline-dot timeline-dot--gold"></div>
+          <div class="timeline-hm">20:50</div>
+        </div>
+        <div class="timeline-body timeline-body--gold">
+          <div class="timeline-tag">Q&amp;A</div>
+          <div class="timeline-title">質疑応答 &amp; 個別相談のご案内</div>
+          <div class="timeline-desc">参加者からの質問に回答。特典の個別相談（30分）申込案内。</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">
+          <div class="timeline-dot timeline-dot--gold"></div>
+          <div class="timeline-hm">21:00</div>
+        </div>
+        <div class="timeline-body timeline-body--gold">
+          <div class="timeline-tag">End</div>
+          <div class="timeline-title">クロージング</div>
+          <div class="timeline-desc">次のステップご案内・終了。</div>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+</section>
+
+<!-- ==================== HOST ==================== -->
+<section id="host" class="section" aria-labelledby="host-title">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: 36px;">
+      <span class="section-eyebrow">登壇者</span>
+      <h2 class="section-title" id="host-title">事業責任者紹介</h2>
+      <div class="gold-divider"></div>
+    </div>
+    <div class="host-card">
+      <img src="https://eichi.academy/wp-content/uploads/2026/05/profile-6cb562d7.jpg"
+           alt="山本 光広"
+           style="width:96px; height:96px; border-radius:50%; object-fit:cover; flex-shrink:0; border:3px solid var(--gold);">
+      <div class="host-info">
+        <div class="host-name">山本 光広</div>
+        <div class="host-title">株式会社叡智 子供の金融教育事業部 事業責任者</div>
+        <p class="host-bio">
+          1981年北海道札幌市生まれ。青山学院大学大学院国際マネジメント研究科修了、
+          当時最年少（24歳）でMBA取得（2006年）。著書「ちゃぶ台の話」。<br><br>
+          金融教育×ゲーミフィケーションの第一人者として「ちゃぶ台ライフ」を開発。
+          保険・資産形成を体験型で学べるリアルカードゲームを通じ、
+          保険代理店の集客・クロージング・LTV課題を同時解決するスキームを構築。<br><br>
+          現在、第1期モニター代理店10社と共に「売らずに積立契約が生まれる仕組み」を
+          全国に展開することをミッションとしている。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BONUS ==================== -->
+<section id="bonus" class="section" aria-labelledby="bonus-title">
+  <div class="container">
+
+    <div class="bonus-intro">
+      <span class="section-eyebrow">申込特典</span>
+      <h2 class="section-title" id="bonus-title">
+        今すぐ申し込むと<br>
+        3つの特典をプレゼント
+      </h2>
+      <p class="section-lead" style="margin: 0 auto; text-align: center;">
+        先着10社限定。締め切りを過ぎると受け取れません。
+      </p>
+      <div class="gold-divider"></div>
+    </div>
+
+    <div class="bonus-grid">
+
+      <div class="bonus-item">
+        <span class="bonus-num">特典 01</span>
+        <h3 class="bonus-title">ちゃぶ台ライフβ版<br>先行招待コード</h3>
+        <p class="bonus-desc">
+          一般公開前のβ版アプリにいち早くアクセスできる招待コードを進呈。
+          代理店スキームで使えるアプリ機能を先行体験できます。
+        </p>
+        <span class="bonus-price">通常：非公開 → 無料進呈</span>
+      </div>
+
+      <div class="bonus-item">
+        <span class="bonus-num">特典 02</span>
+        <h3 class="bonus-title">代理店収益シミュレーションシート<br>（個別エリア試算版）</h3>
+        <p class="bonus-desc">
+          あなたのエリア・顧客層に合わせた月次収益シミュレーションシート。
+          「自分の場合はどうなるか」を具体的な数字で確認できます。
+        </p>
+        <span class="bonus-price">通常：有料提供 → 無料進呈</span>
+      </div>
+
+      <div class="bonus-item">
+        <span class="bonus-num">特典 03</span>
+        <h3 class="bonus-title">山本光広（事業責任者）<br>個別相談 30分 無料</h3>
+        <p class="bonus-desc">
+          通常2万円相当の個別相談を無料でご提供。スキームの詳細・エリア適性・
+          導入の進め方など、あなただけの質問に山本が直接お答えします。
+        </p>
+        <span class="bonus-price">通常：20,000円相当 → 無料</span>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== FORM ==================== -->
+<section id="form" class="section" aria-labelledby="form-title">
+  <div class="container">
+    <div class="form-wrap">
+
+      <div class="form-intro">
+        <span class="form-count">残り定員 わずか ｜ 10社限定</span>
+        <h2 class="section-title section-title--white" id="form-title" style="text-align:center;">
+          無料説明会に<br>今すぐ申し込む
+        </h2>
+        <p class="section-lead section-lead--white" style="text-align: center; margin: 0 auto;">
+          2026年6月25日（木）20:00〜21:00<br>Zoom / 完全無料 / 先着10社
+        </p>
+      </div>
+
+      <div class="form-card">
+        <form id="seminar-form" onsubmit="handleSubmit(event)" novalidate>
+
+          <div class="form-group">
+            <label class="form-label" for="name">お名前<span class="req">必須</span></label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="山田 太郎" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="company">会社名・屋号<span class="req">必須</span></label>
+            <input type="text" id="company" name="company" class="form-input" placeholder="〇〇代理店" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">メールアドレス<span class="req">必須</span></label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="example@mail.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="tel">電話番号</label>
+            <input type="tel" id="tel" name="tel" class="form-input" placeholder="090-0000-0000">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="license">取り扱い保険種別<span class="req">必須</span></label>
+            <select id="license" name="license" class="form-input form-select" required>
+              <option value="" disabled selected>選択してください</option>
+              <option value="life">生命保険のみ</option>
+              <option value="nonlife">損害保険のみ</option>
+              <option value="both">生命保険・損害保険 両方</option>
+              <option value="other">その他</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="concern">今の最大の悩み・関心</label>
+            <textarea id="concern" name="concern" class="form-input form-textarea" placeholder="例：新規集客が全く機能していない、紹介が枯れてきた…など"></textarea>
+          </div>
+
+          <button type="submit" class="btn-cta btn-cta--full" id="submit-btn">
+            無料説明会に申し込む（Zoom URLを受け取る）
+          </button>
+
+          <p class="form-privacy">
+            送信することで<a href="#">プライバシーポリシー</a>に同意したものとみなします。<br>
+            ※ ご入力いただいた情報は説明会運営のみに使用します。
+          </p>
+        </form>
+
+        <div id="form-success" style="display:none; text-align:center; padding: 40px 0;">
+          <div style="font-size: 40px; margin-bottom: 16px;">✅</div>
+          <h3 style="color:#fff; font-size: 20px; font-weight: 700; margin-bottom: 8px;">申込が完了しました！</h3>
+          <p style="color: rgba(255,255,255,0.7); font-size: 14px; line-height: 1.7;">
+            ご登録のメールアドレスにZoom URLをお送りします。<br>
+            2026年6月25日（木）20:00 にお待ちしております。
+          </p>
+        </div>
+      </div>
+
+      <div class="form-benefits">
+        <div class="form-benefit">
+          <span class="form-benefit-icon">✓</span>
+          <span>参加費完全無料</span>
+        </div>
+        <div class="form-benefit">
+          <span class="form-benefit-icon">✓</span>
+          <span>60分 Zoom開催</span>
+        </div>
+        <div class="form-benefit">
+          <span class="form-benefit-icon">✓</span>
+          <span>しつこい営業なし</span>
+        </div>
+        <div class="form-benefit">
+          <span class="form-benefit-icon">✓</span>
+          <span>特典3点プレゼント</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section id="faq" class="section" aria-labelledby="faq-title">
+  <div class="container">
+
+    <div class="faq-intro">
+      <span class="section-eyebrow">よくある質問</span>
+      <h2 class="section-title" id="faq-title">FAQ</h2>
+      <div class="gold-divider"></div>
+    </div>
+
+    <div class="faq-list" role="list">
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <span class="faq-q-text">【保険業法】カードゲームイベントで保険勧誘することはコンプライアンス上問題ありませんか？</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            <p>問題ありません。本スキームは以下の設計でコンプライアンスに適合しています。</p>
+            <ul style="margin:10px 0 0 16px; line-height:2;">
+              <li>「ちゃぶ台ライフ」は<strong>金融教育コンテンツ</strong>として位置づけ、ゲーム中に特定の保険商品・会社名は一切登場しません</li>
+              <li>保険の説明・勧誘は<strong>ゲーム終了後の別途個別面談</strong>で実施します（保険業法第300条の広告規制の適用外）</li>
+              <li>代理店契約後、ご所属の保険会社コンプライアンス部門への<strong>事前確認サポート</strong>を行います</li>
+              <li>不安がある場合は個別相談で弁護士監修のQ&Aをご提供します</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <span class="faq-q-text">説明会は本当に無料ですか？後から費用が発生しませんか？</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            はい、説明会自体は完全無料です。当日の勧誘・販売は一切ございません。
+            説明会後に第1期モニター代理店スキームにご参加いただく場合のみ、
+            別途条件のご説明をいたします。その際もご参加は任意であり、強制はありません。
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <span class="faq-q-text">生命保険・損害保険どちらの募集人でも参加できますか？</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            はい、どちらの募集人資格をお持ちの方でもご参加いただけます。
+            特に積立保険（変額・外貨建・終身など）を取り扱っている方、
+            または取り扱いを検討している方に最も効果的な内容です。
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <span class="faq-q-text">「ちゃぶ台ライフ」はどんなゲームですか？特別な道具は必要ですか？</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            ちゃぶ台ライフは、カード・サイコロ・ボードを使ったリアルな体験型金融教育ゲームです。
+            「人生のお金の流れ」を60〜90分で疑似体験することで、参加者が自然に資産形成の必要性を
+            理解します。代理店様は専用キットをご用意いただく形になります（詳細は説明会にて）。
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <span class="faq-q-text">月次収益の目安「30万円」は確実に稼げますか？</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            上記の数字はあくまでシミュレーション上の目安であり、成果を保証するものではありません。
+            実際の収益はエリア・活動量・参加者数などにより異なります。
+            申込特典の「収益シミュレーションシート」では、あなたのエリアに合わせた
+            個別試算をご確認いただけます。
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <span class="faq-q-text">個人代理店・小規模代理店でも参加できますか？</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            はい、個人で活動している募集人の方や、小規模代理店の方も大歓迎です。
+            むしろ「スタッフが少なくても仕組みで集客・成約したい」という方こそ、
+            このスキームとの相性が良いです。規模の大小は問いません。
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <span class="faq-q-text">説明会を録画で後から視聴することはできますか？</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            今回の説明会は第1期モニター限定のライブ開催のため、録画の配布予定はございません。
+            限られた定員の中で双方向のコミュニケーションを重視しているためです。
+            ぜひリアルタイムでご参加ください。
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== FINAL CTA ==================== -->
+<section id="final-cta" aria-label="最終申込案内">
+  <div class="container" style="text-align: center;">
+    <h2 class="final-cta-headline">
+      10社限定の枠を、<br>今すぐ確保してください。
+    </h2>
+    <p class="final-cta-sub">
+      2026年6月25日（木）20:00〜 Zoom 無料参加
+    </p>
+    <a href="#form" class="btn-cta btn-cta--large btn-cta--white">
+      無料で申し込む（60秒で完了）
+    </a>
+    <div style="margin-top: 16px;">
+      <span class="btn-sub" style="color: rgba(255,255,255,0.7);">
+        ※ 参加費無料 / しつこい営業なし / 申込特典3点つき
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer role="contentinfo">
+  <div class="container">
+
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">株式会社叡智</div>
+        <div class="footer-tagline">金融教育×ゲーミフィケーションで日本を豊かに</div>
+        <p style="font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.7; margin-top: 8px;">
+          「ちゃぶ台ライフ」を通じて、お金の不安をゲームで解消する<br>
+          新しい金融教育を全国の保険代理店と共に展開しています。
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-section-title">特定商取引法に基づく表記</div>
+        <div class="footer-row">
+          <span class="footer-row-label">販売事業者</span>
+          <span class="footer-row-value">株式会社叡智</span>
+        </div>
+        <div class="footer-row">
+          <span class="footer-row-label">代表者</span>
+          <span class="footer-row-value">一津矢 泰地</span>
+        </div>
+        <div class="footer-row">
+          <span class="footer-row-label">事業責任者</span>
+          <span class="footer-row-value">山本 光広</span>
+        </div>
+        <div class="footer-row">
+          <span class="footer-row-label">所在地</span>
+          <span class="footer-row-value">請求により開示</span>
+        </div>
+        <div class="footer-row">
+          <span class="footer-row-label">メール</span>
+          <span class="footer-row-value">info@eichi.academy</span>
+        </div>
+        <div class="footer-row">
+          <span class="footer-row-label">販売価格</span>
+          <span class="footer-row-value">本説明会は無料</span>
+        </div>
+        <div class="footer-row">
+          <span class="footer-row-label">支払方法</span>
+          <span class="footer-row-value">無料のため不要</span>
+        </div>
+        <div class="footer-row">
+          <span class="footer-row-label">返金・キャンセル</span>
+          <span class="footer-row-value">無料のため不要</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="footer-divider">
+
+    <div class="footer-bottom">
+      <span>© 2026 株式会社叡智. All rights reserved.</span>
+      <nav class="footer-links" aria-label="フッターナビゲーション">
+        <a href="#">プライバシーポリシー</a>
+        <a href="#">特定商取引法表記</a>
+        <a href="mailto:info@eichi.academy">お問い合わせ</a>
+      </nav>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ==================== JS ==================== -->
+<script>
+  function toggleFaq(btn) {
+    var item = btn.closest('.faq-item');
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(el) {
+      el.classList.remove('open');
+      el.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    var form = document.getElementById('seminar-form');
+    var btn = document.getElementById('submit-btn');
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var company = document.getElementById('company').value.trim();
+    var license = document.getElementById('license').value;
+
+    if (!name || !email || !company || !license) {
+      alert('必須項目をすべてご入力ください。');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert('正しいメールアドレスを入力してください。');
+      return;
+    }
+    btn.textContent = '送信中...';
+    btn.disabled = true;
+    setTimeout(function() {
+      form.style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    }, 800);
+  }
+
+  /* Sticky button visibility */
+  var stickyBtn = document.querySelector('.sticky-form-btn');
+  var formSection = document.getElementById('form');
+  window.addEventListener('scroll', function() {
+    var formTop = formSection.getBoundingClientRect().top;
+    if (formTop < window.innerHeight * 0.5) {
+      stickyBtn.style.display = 'none';
+    } else {
+      stickyBtn.style.display = 'block';
+    }
+  });
+</script>
+
+</body>
+</html>
